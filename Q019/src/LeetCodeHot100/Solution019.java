@@ -1,0 +1,62 @@
+package LeetCodeHot100;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/*
+给你一个 m 行 n 列的矩阵 matrix ，请按照 顺时针螺旋顺序 ，返回矩阵中的所有元素。
+
+```java
+输入：matrix = [[1,2,3],[4,5,6],[7,8,9]]
+输出：[1,2,3,6,9,8,7,4,5]
+```
+ */
+public class Solution019 {
+    public static void main(String[] args) {
+        int[][] matrix = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        List<Integer> list =spiralOrder(matrix);
+        System.out.println(list);
+    }
+
+    public static List<Integer> spiralOrder(int[][] matrix) {
+        List<Integer> result = new ArrayList<>();
+        if (matrix == null || matrix.length == 0) return result;
+
+        int m = matrix.length, n = matrix[0].length;
+        int top = 0, bottom = m - 1;
+        int left = 0, right = n - 1;
+
+        while (top <= bottom && left <= right) {
+            // 从左到右
+            for (int j = left; j <= right; j++) {
+                result.add(matrix[top][j]);
+            }
+            top++; // 上边界收缩
+
+            // 从上到下
+            for (int i = top; i <= bottom; i++) {
+                result.add(matrix[i][right]);
+            }
+            right--; // 右边界收缩
+
+            // 判断是否还有行需要遍历
+            if (top <= bottom) {
+                // 从右到左
+                for (int j = right; j >= left; j--) {
+                    result.add(matrix[bottom][j]);
+                }
+                bottom--; // 下边界收缩
+            }
+
+            // 判断是否还有列需要遍历
+            if (left <= right) {
+                // 从下到上
+                for (int i = bottom; i >= top; i--) {
+                    result.add(matrix[i][left]);
+                }
+                left++; // 左边界收缩
+            }
+        }
+        return result;
+    }
+}
